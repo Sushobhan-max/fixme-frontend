@@ -1,6 +1,6 @@
 export default function LoginBackground() {
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-15 sm:opacity-20">
+    <div className="absolute inset-0 z-0 pointer-events-none opacity-15 sm:opacity-20">
       <svg
         className="absolute left-1/2 top-1/2 size-[min(800px,100vw,100vh)] -translate-x-1/2 -translate-y-1/2 animate-pulse"
         viewBox="0 0 100 100"

@@ -53,8 +53,8 @@ export default function LoginComponent() {
       <LoginBackground />
 
       <div className="size-full overflow-y-auto px-5 grid">
-        <div className="flex items-center justify-center">
-          <div className="glass-panel w-full max-w-md xl:max-w-lg p-4 sm:p-7 xl:p-10 my-10 relative z-10 flex flex-col items-center rounded-xl">
+        <div className="flex items-center justify-center my-10">
+          <div className="glass-panel w-full max-w-md xl:max-w-lg p-4 sm:p-7 xl:p-10 relative z-10 flex flex-col items-center rounded-xl">
             <LoginLogo isOtpSent={isOtpSent} />
             {!isForgotPass ? (
               <SignInForm setisForgotPass={setisForgotPass} onSubmit={handleLogin} loading={loading} />
