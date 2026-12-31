@@ -24,9 +24,9 @@ const options = {
     r: {
       min: 0,
       max: 10,
-      angleLines: { color: "rgba(35, 35, 40, 0.12)" },
-      grid: { color: "rgba(35, 35, 40, 0.12)" },
-      pointLabels: { color: "#3d3d43", font: { size: 12, weight: 500 } },
+      angleLines: { color: "rgba(35, 35, 40, 0.18)" },
+      grid: { color: "rgba(35, 35, 40, 0.18)" },
+      pointLabels: { color: "#26262a", font: { size: 12, weight: 600 } },
       ticks: { display: false },
     },
   },
@@ -46,13 +46,14 @@ export default function CapitalRadarChart({ ratings, isCapitalsFetching }: Capit
     datasets: [{
       label: "Current State",
       data: ratings.map((rating) => rating.score),
-      backgroundColor: "rgba(192, 57, 43, 0.2)",
-      borderColor: "rgba(192, 57, 43, 1)",
-      borderWidth: 2,
+      backgroundColor: "rgba(184, 59, 50, 0.28)",
+      borderColor: "#b83b32",
+      borderWidth: 3,
       pointBackgroundColor: "#FFFFFF",
-      pointBorderColor: "#C0392B",
+      pointBorderColor: "#b83b32",
+      pointBorderWidth: 2,
       pointHoverBackgroundColor: "#FFFFFF",
-      pointHoverBorderColor: "#C0392B",
+      pointHoverBorderColor: "#9f3028",
     }]
   }
 
@@ -69,7 +70,7 @@ export default function CapitalRadarChart({ ratings, isCapitalsFetching }: Capit
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", padding: "10px" }}
         />
       ) : (
-        <div className="flex flex-col items-center justify-center size-full text-center p-5 text-sm text-white/40">
+        <div className="flex flex-col items-center justify-center size-full text-center p-5 text-sm text-[#77777f]">
           <p>No rating found</p>
           <p className="mt-1">click to re-rate button below to get started</p>
         </div>

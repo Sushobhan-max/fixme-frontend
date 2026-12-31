@@ -112,7 +112,7 @@ export default function JournalPage() {
               onChange={(e) => setSearch(e.target.value)}
               type="text"
               placeholder="Search journals..."
-              className="w-full bg-white/5 border border-white/10 rounded-lg py-2 px-3 text-sm focus:ring-1 focus:ring-primary"
+              className="w-full rounded-lg border border-[#d6d6d2] bg-white py-2 px-3 text-sm text-[#26262a] placeholder:text-[#77777f] focus:border-primary/60 focus:ring-1 focus:ring-primary/20"
             />
             {selectedId && (
               <button
@@ -129,10 +129,10 @@ export default function JournalPage() {
               Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="p-3 mb-1 rounded-lg border border-transparent animate-pulse">
                   <div className="flex justify-between items-start mb-1">
-                    <div className="h-3 w-24 bg-white/10 rounded" />
-                    <div className="h-3 w-16 bg-white/10 rounded" />
+                    <div className="h-3 w-24 bg-[#d9d9d5] rounded" />
+                    <div className="h-3 w-16 bg-[#d9d9d5] rounded" />
                   </div>
-                  <div className="h-4 w-full bg-white/10 rounded mt-2" />
+                  <div className="h-4 w-full bg-[#d9d9d5] rounded mt-2" />
                 </div>
               ))
             )
@@ -147,8 +147,8 @@ export default function JournalPage() {
                       setMoodState(entry.mood)
                     }}
                     className={`p-3 mb-1 rounded-lg cursor-pointer border transition-colors ${selectedId === entry._id
-                      ? "bg-primary/10 border-primary/20"
-                      : "hover:bg-[#F0F0ED] border-transparent"
+                      ? "bg-[#fff2ef] border-primary/40 shadow-[0_1px_4px_rgba(184,59,50,0.08)]"
+                      : "hover:bg-[#F0F0ED] border-[#ecece8]"
                       }`}
                   >
                     <div className="flex justify-between items-start mb-1">
@@ -184,7 +184,7 @@ export default function JournalPage() {
         {/* Right Editor */}
         <div className="flex-1 glass-panel flex flex-col overflow-hidden relative">
           {/* Prompt */}
-          <div className="bg-primary/5 border-b border-primary/10 p-4 shrink-0 flex gap-3 justify-between xl:items-center xl:flex-row flex-col">
+          <div className="bg-[#fff7f5] border-b border-[#f0c7c2] p-4 shrink-0 flex gap-3 justify-between xl:items-center xl:flex-row flex-col">
             <div className="flex items-center space-x-3">
               <Sparkles className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>
@@ -197,12 +197,12 @@ export default function JournalPage() {
               </div>
             </div>
             <div className="flex items-center gap-2 xl:mr-4 ml-auto">
-              <button title="edit journal" onClick={() => setIsEditable(!isEditable)} disabled={!selectedId} className={`${isEditable ? "bg-red-700" : ""} cursor-pointer size-7.5 rounded flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed`}>
+              <button title="edit journal" onClick={() => setIsEditable(!isEditable)} disabled={!selectedId} className={`${isEditable ? "bg-primary text-white shadow-sm" : "border border-[#d6d6d2] bg-white text-[#5b5b63] hover:border-primary/40 hover:text-primary"} cursor-pointer size-7.5 rounded flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-colors`}>
                 <Pen className="w-4 h-4" />
               </button>
 
-              <button title="delete journal" type="button" disabled={!selectedId} onClick={() => setShowDeleteModal(true)} className="cursor-pointer size-7.5 rounded flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-red-700/30 transition-colors">
-                <Trash2 className="w-4 h-4 text-red-400" />
+              <button title="delete journal" type="button" disabled={!selectedId} onClick={() => setShowDeleteModal(true)} className="cursor-pointer size-7.5 rounded border border-[#d6d6d2] bg-white text-[#c62828] flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:border-[#c62828]/40 hover:bg-[#fff2ef] transition-colors">
+                <Trash2 className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -236,9 +236,9 @@ export default function JournalPage() {
                       <span
                         key={mood.value}
                         onClick={() => { validator({ content, mood: mood.value }); setMoodState(mood.value) }}
-                        className={`hover:scale-110 transition-transform cursor-pointer ${moodState === mood.value
-                          ? "grayscale-0 opacity-100"
-                          : "grayscale opacity-50 hover:grayscale-0 hover:opacity-100"
+                        className={`rounded-full px-1 hover:scale-110 transition-all cursor-pointer ${moodState === mood.value
+                          ? "grayscale-0 opacity-100 ring-2 ring-primary/35 bg-[#fff2ef]"
+                          : "grayscale opacity-55 hover:grayscale-0 hover:opacity-100"
                           }`}
                       >
                         {mood.symbol}
@@ -251,7 +251,7 @@ export default function JournalPage() {
                 }
               </div>
               {isEditable ? (
-                <button disabled={loading} type="submit" className={`${loading ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
+                <button disabled={loading} type="submit" className={`${loading ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
                 >
                   {loading ? (
                     <span className="flex items-center justify-center space-x-1">
@@ -260,7 +260,7 @@ export default function JournalPage() {
                   ) : "update entry"}
                 </button>
               ) : !selectedId ? (
-                <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
+                <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
                 >
                   {isSavingJournal ? (
                     <span className="flex items-center justify-center space-x-1">

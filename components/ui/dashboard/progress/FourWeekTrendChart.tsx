@@ -1,6 +1,7 @@
 "use client";
 
 import type { RootState } from "@/app/store/store";
+import { Check } from "lucide-react";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
 
@@ -80,10 +81,10 @@ export default function FourWeekTrendChart() {
           </p>
         </div>
         <div className="shrink-0 text-left xl:text-right">
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[#26262a]">
             {weeklyActivity.activeDays} active {weeklyActivity.activeDays === 1 ? "day" : "days"}
           </p>
-          <p className="mt-0.5 text-[10px] text-white/40">
+          <p className="mt-0.5 text-[10px] text-[#77777f]">
             out of {weeklyActivity.elapsedDays} elapsed
           </p>
         </div>
@@ -102,16 +103,22 @@ export default function FourWeekTrendChart() {
                   ? `${day.label}: upcoming`
                   : `${day.label}: ${day.completedCount} task${day.completedCount === 1 ? "" : "s"} completed`
               }
-              className="flex min-w-0 flex-col items-center justify-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] px-1 py-4"
+              className={`flex min-w-0 flex-col items-center justify-center gap-3 rounded-xl border px-1 py-4 ${
+                isUpcoming
+                  ? "border-dashed border-[#d6d6d2] bg-[#fafaf8]"
+                  : isActive
+                    ? "border-[#b7dfc7] bg-[#f1faf5]"
+                    : "border-[#e3e3df] bg-[#fafaf8]"
+              }`}
             >
-              <span className="text-[10px] font-medium text-white/50">{day.label}</span>
+              <span className="text-[10px] font-medium text-[#5b5b63]">{day.label}</span>
               <span
                 className={`flex size-6 sm:size-8 items-center justify-center rounded-full text-xs font-semibold ${
                   isUpcoming
-                    ? "bg-white/[0.04] text-white/20"
+                    ? "border border-dashed border-[#d6d6d2] bg-[#f7f7f5] text-[#9a9a94]"
                     : isActive
-                      ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40"
-                      : "bg-white/[0.06] text-white/35"
+                      ? "bg-[#27ae60] text-white shadow-[0_2px_8px_rgba(39,174,96,0.28)]"
+                      : "bg-[#eeeeea] text-[#77777f]"
                 }`}
                 aria-label={
                   isUpcoming
@@ -119,9 +126,20 @@ export default function FourWeekTrendChart() {
                     : `${day.label}, ${day.completedCount} tasks completed`
                 }
               >
-                {isUpcoming ? "·" : isActive ? "✓" : "—"}
+                {isUpcoming ? (
+                  "·"
+                ) : isActive ? (
+                  <Check
+                    aria-hidden="true"
+                    className="size-4"
+                    stroke="#ffffff"
+                    strokeWidth={3}
+                  />
+                ) : (
+                  "—"
+                )}
               </span>
-              <span className="text-center text-[7px] leading-tight tabular-nums text-white/40">
+              <span className="text-center text-[7px] leading-tight tabular-nums text-[#77777f]">
                 {isUpcoming
                   ? "Upcoming"
                   : day.completedCount > 0

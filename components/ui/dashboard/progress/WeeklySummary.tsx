@@ -108,7 +108,7 @@ export default function WeeklySummary(tasks: WeeklySummaryProps) {
         Weekly Summary
       </h3>
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <div className="flex items-center justify-between border-b border-[#e3e3df] pb-2">
           <span className="flex items-center gap-1.5 text-sm">
             Best Day
             <button
@@ -122,7 +122,7 @@ export default function WeeklySummary(tasks: WeeklySummaryProps) {
           </span>
           <span className="font-bold text-success">{bestDay}</span>
         </div>
-        <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <div className="flex items-center justify-between border-b border-[#e3e3df] pb-2">
           <span className="text-sm">Tasks Completed</span>
           <span className="font-bold">
             {weeklyCompleted} <span className="text-xs font-normal text-textMuted">/ {weeklyTotal}</span>

@@ -10,12 +10,12 @@ import ButtonSpinner from "@/components/widgets/ButtonSpinner";
 import CapitalRadarChart from "@/components/ui/dashboard/CapitalRadarChart";
 
 const CAPITAL_META: Record<string, { icon: React.ElementType; iconColor: string; strokeColor: string; bg: string }> = {
-  Emotional: { icon: Heart, iconColor: "text-warning", strokeColor: "#F39C12", bg: "bg-warning/10" },
-  Savings: { icon: PiggyBank, iconColor: "text-primary", strokeColor: "#C0392B", bg: "bg-primary/10" },
-  Skill: { icon: Zap, iconColor: "text-success", strokeColor: "#27AE60", bg: "bg-success/10" },
-  Intellectual: { icon: Brain, iconColor: "text-blue-600", strokeColor: "#2563EB", bg: "bg-blue-400/10" },
-  Social: { icon: Users, iconColor: "text-purple-600", strokeColor: "#9333EA", bg: "bg-purple-400/10" },
-  Physical: { icon: Dumbbell, iconColor: "text-orange-600", strokeColor: "#EA580C", bg: "bg-orange-400/10" },
+  Emotional: { icon: Heart, iconColor: "text-warning", strokeColor: "#F39C12", bg: "bg-[#fff4df]" },
+  Savings: { icon: PiggyBank, iconColor: "text-primary", strokeColor: "#C0392B", bg: "bg-[#fff0ee]" },
+  Skill: { icon: Zap, iconColor: "text-success", strokeColor: "#27AE60", bg: "bg-[#edf8f1]" },
+  Intellectual: { icon: Brain, iconColor: "text-blue-600", strokeColor: "#2563EB", bg: "bg-[#edf3ff]" },
+  Social: { icon: Users, iconColor: "text-purple-600", strokeColor: "#9333EA", bg: "bg-[#f5edff]" },
+  Physical: { icon: Dumbbell, iconColor: "text-orange-600", strokeColor: "#EA580C", bg: "bg-[#fff1e8]" },
 };
 
 export default function CapitalsPage() {
@@ -47,7 +47,7 @@ export default function CapitalsPage() {
           <div className="lg:col-span-2 glass-panel flex flex-col min-h-[400px]">
             <div className="p-5 border-b border-[#E3E3DF] bg-[#FAFAF9]">
               <h2 className="font-semibold text-lg">Capital Balance</h2>
-              <p className="text-xs text-textSecondary mt-0.5">Week starting: <span className="text-[#46464C]">{formattedWeekStart}</span></p>
+              <p className="text-xs text-textSecondary mt-0.5">Week starting: <span className="font-medium text-[#26262a]">{formattedWeekStart}</span></p>
             </div>
             <div className="flex-1 relative min-h-0">
               <CapitalRadarChart isCapitalsFetching={isCapitalsFetching} ratings={ratings} />
@@ -69,10 +69,10 @@ export default function CapitalsPage() {
                 const Icon = meta?.icon;
                 const scorePercent = (rating.score / 10) * 100;
                 return (
-                  <div key={rating.capital} className="glass-panel p-5 flex flex-col gap-4">
+                  <div key={rating.capital} className="glass-panel p-5 flex flex-col gap-4 transition-colors hover:border-[#cfcfc9]">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl ${meta?.bg} flex items-center justify-center border border-white/10`}>
+                        <div className={`w-10 h-10 rounded-xl ${meta?.bg} flex items-center justify-center border border-[#d6d6d2]`}>
                           {Icon && <Icon className={`w-5 h-5 ${meta?.iconColor}`} />}
                         </div>
                         <span className="font-semibold">{rating.capital}</span>
@@ -81,7 +81,7 @@ export default function CapitalsPage() {
                         {rating.score}<span className="text-sm text-textMuted">/10</span>
                       </span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-[#e3e3df] rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all"
                         style={{ width: `${scorePercent}%`, backgroundColor: meta?.strokeColor }}

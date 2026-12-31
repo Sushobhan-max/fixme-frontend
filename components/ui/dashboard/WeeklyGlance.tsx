@@ -46,7 +46,14 @@ export default function WeeklyGlance() {
       }
     }
 
-    const result: { label: string; date: string; height: string; isToday: boolean; isFuture: boolean }[][] = [];
+    const result: {
+      label: string;
+      date: string;
+      height: string;
+      taskCount: number;
+      isToday: boolean;
+      isFuture: boolean;
+    }[][] = [];
     const cursor = new Date(earliestSunday);
 
     while (cursor.getTime() <= currentSunday.getTime()) {
@@ -62,6 +69,7 @@ export default function WeeklyGlance() {
           label: new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }).format(date),
           date: new Intl.DateTimeFormat("en-US", { day: "numeric", timeZone: "UTC" }).format(date),
           height: `${completionRate}%`,
+          taskCount: dayTasks.length,
           isToday: dateKey === todayKey,
           isFuture: dateKey > todayKey,
         };
@@ -83,15 +91,18 @@ export default function WeeklyGlance() {
   }, [weeks.length]);
 
   return (
-    <div className="glass-panel p-4 sm:p-6">
+    <div className="glass-panel overflow-hidden p-4 sm:p-6">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="text-lg font-semibold">This Week at a Glance</h2>
+        <div>
+          <h2 className="text-lg font-semibold text-[#26262a]">This Week at a Glance</h2>
+          <p className="mt-1 text-xs text-[#77777f]">Daily task completion across the week</p>
+        </div>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => swiperRef.current?.slidePrev()}
             disabled={activeIndex === 0}
-            className="cursor-pointer rounded-md px-2 py-1 text-xs text-white/50 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs text-[#77777f] transition hover:bg-[#f1f1ee] hover:text-[#26262a] disabled:cursor-not-allowed disabled:opacity-30"
           >
             ← Prev
           </button>
@@ -99,7 +110,7 @@ export default function WeeklyGlance() {
             type="button"
             onClick={() => swiperRef.current?.slideNext()}
             disabled={activeIndex === weeks.length - 1}
-            className="cursor-pointer rounded-md px-2 py-1 text-xs text-white/50 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs text-[#77777f] transition hover:bg-[#f1f1ee] hover:text-[#26262a] disabled:cursor-not-allowed disabled:opacity-30"
           >
             Next →
           </button>
@@ -119,7 +130,7 @@ export default function WeeklyGlance() {
       >
         {weeks.map((weekDays, idx) => (
           <SwiperSlide key={idx}>
-            <div className="grid h-40 grid-cols-7 gap-2">
+            <div className="grid h-48 grid-cols-7 gap-2 rounded-xl bg-[#fafaf8] p-2 sm:gap-3 sm:p-3">
               {weekDays.map((day) => (
                 <DayBar key={day.date + day.label} {...day} />
               ))}

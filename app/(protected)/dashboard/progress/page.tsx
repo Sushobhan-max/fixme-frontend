@@ -27,7 +27,7 @@ export default function ProgressPage() {
     <DashboardLayout>
       <div className="flex flex-col max-w-7xl mx-auto w-full">
         {/* Tabs */}
-        <div className="grid grid-cols-4 gap-2 border-b border-white/[0.08] pb-2 sm:flex sm:gap-6">
+        <div className="grid grid-cols-4 gap-2 pb-2 sm:flex sm:gap-6">
           {TABS.map((tab) => (
             <button
               key={tab}

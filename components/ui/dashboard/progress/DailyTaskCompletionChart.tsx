@@ -33,12 +33,12 @@ export default function DailyTaskCompletionChart({ tasks }: DailyTaskProps) {
     }
   }
   const capitalColors: Record<string, string> = {
-    Emotional: "bg-red-400",
-    Social: "bg-green-400",
-    Skill: "bg-blue-400",
-    Savings: "bg-orange-400",
-    Intellectual: "bg-violet-400",
-    Physical: "bg-cyan-400",
+    Emotional: "bg-red-500",
+    Social: "bg-green-500",
+    Skill: "bg-blue-500",
+    Savings: "bg-orange-500",
+    Intellectual: "bg-violet-500",
+    Physical: "bg-cyan-500",
   };
 
   const timeFormatter = new Intl.DateTimeFormat("en-US", {
@@ -83,19 +83,19 @@ export default function DailyTaskCompletionChart({ tasks }: DailyTaskProps) {
             Your completed tasks and the capitals they support
           </p>
         </div>
-        <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/55">
+        <span className="shrink-0 rounded-full border border-[#d6d6d2] bg-[#f7f7f5] px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-[#5b5b63]">
           Today
         </span>
       </div>
 
-      <div className="mt-6 flex items-end justify-between gap-4 rounded-xl border border-white/[0.06] bg-white/[0.025] px-4 py-3">
+      <div className="mt-6 flex items-end justify-between gap-4 rounded-xl border border-[#e3e3df] bg-[#fafaf8] px-4 py-3">
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-wider text-white/40">
+          <p className="text-[10px] font-medium uppercase tracking-wider text-[#77777f]">
             Tasks completed
           </p>
-          <p className="mt-1 text-3xl font-semibold leading-none text-white">
+          <p className="mt-1 text-3xl font-semibold leading-none text-[#26262a]">
             {todaysTasks.length}
-            <span className="ml-2 text-sm font-normal text-white/40">today</span>
+            <span className="ml-2 text-sm font-normal text-[#77777f]">today</span>
           </p>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
@@ -103,12 +103,12 @@ export default function DailyTaskCompletionChart({ tasks }: DailyTaskProps) {
             return (
               <span
                 key={item.capital}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-black/10 px-2.5 py-1 text-[10px] text-white/65"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#deded9] bg-white px-2.5 py-1 text-[10px] text-[#5b5b63]"
               >
                 <span className={`size-1.5 rounded-full ${capitalColors[item.capital] ?? "bg-white/40"}`} />
                 {item.capital}
 
-                <span className="font-semibold text-white/85">{item.count}</span>
+                <span className="font-semibold text-[#26262a]">{item.count}</span>
               </span>
             )
           })}
@@ -117,44 +117,44 @@ export default function DailyTaskCompletionChart({ tasks }: DailyTaskProps) {
 
       <div className="mt-7 flex min-h-0 flex-1 flex-col">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-xs font-medium text-white/75">Completion timeline</h3>
-          <span className="text-[10px] text-white/35">
+          <h3 className="text-xs font-medium text-[#5b5b63]">Completion timeline</h3>
+          <span className="text-[10px] text-[#77777f]">
             {todayTimelineTasks.length} completed · your local time
           </span>
         </div>
         <div className="relative min-h-0 flex-1 overflow-y-auto pr-1">
           {timelineGroups.length > 0 ? (
             <div className="relative">
-              <div className="absolute bottom-5 left-[79px] top-3 z-0 w-0.5 bg-white/25" />
+              <div className="absolute bottom-5 left-[79px] top-3 z-0 w-0.5 bg-[#d6d6d2]" />
               <div className="space-y-3">
                 {timelineGroups.map((group) => (
                   <div
                     key={group.time}
                     className="relative grid grid-cols-[60px_16px_minmax(0,1fr)] items-start gap-3"
                   >
-                    <time className="pt-2 text-right text-[11px] tabular-nums text-white/45">
+                    <time className="pt-2 text-right text-[11px] tabular-nums text-[#77777f]">
                       {group.time}
                     </time>
                     <div className="relative z-10 flex justify-center pt-2">
-                      <span className="size-2.5 rounded-full bg-red-600 ring-4 ring-bg" />
+                      <span className={`size-2.5 rounded-full ring-4 ring-white ${group.tasks[0]?.color ?? "bg-[#b83b32]"}`} />
                     </div>
                     <div className="space-y-2">
                       {group.tasks.map((task) => (
                         <div
                           key={task.id}
-                          className="flex min-w-0 items-center gap-3 rounded-lg border border-white/[0.06] bg-white/[0.025] px-3 py-1 xl:py-2"
+                          className="flex min-w-0 items-center gap-3 rounded-lg border border-[#e3e3df] bg-[#fafaf8] px-3 py-1 xl:py-2"
                         >
                           <span className={`size-1.5 shrink-0 rounded-full ${task.color}`} />
-                          <span className="min-w-0 flex-1 truncate text-xs font-medium text-white/85">
+                          <span className="min-w-0 flex-1 truncate text-xs font-medium text-[#26262a]">
                             {task.title}
                           </span>
-                          <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-1.5 xl:px-2 py-1 text-[8px] xl:text-[9px] text-white/60">
+                          <span className="shrink-0 rounded-full border border-[#deded9] bg-white px-1.5 xl:px-2 py-1 text-[8px] xl:text-[9px] text-[#5b5b63]">
                             {task.capital}
                           </span>
                         </div>
                       ))}
                       {group.tasks.length > 1 && (
-                        <p className="pl-1 text-[9px] text-white/35">
+                        <p className="pl-1 text-[9px] text-[#77777f]">
                           {group.tasks.length} tasks completed at this time
                         </p>
                       )}
@@ -164,7 +164,7 @@ export default function DailyTaskCompletionChart({ tasks }: DailyTaskProps) {
               </div>
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-white/10 text-xs text-white/35">
+            <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-[#d6d6d2] text-xs text-[#77777f]">
               No tasks completed today yet
             </div>
           )}
