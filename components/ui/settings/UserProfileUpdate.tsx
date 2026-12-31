@@ -115,7 +115,7 @@ export default function UserProfileUpdate({ updateUser, loading, user, setUserDa
                                 height={100}
                                 src={URL.createObjectURL(userAvatar)}
                                 alt="Avatar preview"
-                                className="size-14 shrink-0 sm:size-18 lg:size-24 rounded-full border border-white/10 object-cover"
+                                className="size-18 shrink-0 sm:size-18 lg:size-24 rounded-full border border-white/10 object-cover"
                             />
                         ) : user?.avatarUrl ? (
                             <Image
@@ -124,7 +124,7 @@ export default function UserProfileUpdate({ updateUser, loading, user, setUserDa
                                 src={user.avatarUrl}
                                 loading="eager"
                                 alt="Avatar"
-                                className="size-14 shrink-0 sm:size-18 lg:size-24 rounded-full border border-white/10 object-cover"
+                                className="size-18 shrink-0 sm:size-18 lg:size-24 rounded-full border border-white/10 object-cover"
                             />
                         ) : (
                             <div className={`${avatarColor.bg} flex size-14 items-center justify-center rounded-full border border-white/10 sm:size-18 lg:size-24`}>

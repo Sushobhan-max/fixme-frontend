@@ -208,8 +208,8 @@ export default function JournalPage() {
           </div>
 
 
-          <form onSubmit={handleSubmit} className="flex flex-col h-full overflow-y-auto">
-            <div className="p-4 lg:p-6 flex-1 flex flex-col">
+          <form onSubmit={handleSubmit} className="flex flex-col h-full">
+            <div className="p-4 lg:p-6 flex-1 flex flex-col overflow-y-auto">
               <h2 className="text-lg lg:text-2xl font-bold mb-3 lg:mb-4">{TodaysTime}</h2>
               <textarea
                 value={content}
@@ -220,14 +220,14 @@ export default function JournalPage() {
                   validator({ content: newContent, mood: moodState });
                 }}
                 placeholder="Start writing..."
-                className="flex-1 w-full bg-transparent border-none resize-none focus:ring-0 text-base leading-relaxed text-[#35353A] placeholder:text-textMuted"
+                className="flex-1 min-h-[200px] w-full bg-transparent border-none resize-none focus:ring-0 text-base leading-relaxed text-[#35353A] placeholder:text-textMuted"
               />
               {fieldError.content &&
                 <FieldError message={fieldError.content} />
               }
             </div>
 
-            <div className="p-4 border-t border-[#E3E3DF] shrink-0 flex items-center justify-between bg-[#FAFAF9]">
+            <div className="p-4 border-t border-[#E3E3DF] shrink-0 sm:flex-row flex-col flex items-center justify-between bg-[#FAFAF9]">
               <div>
                 <div className="flex items-center gap-4">
                   <span className="text-xs text-textSecondary font-medium">Mood:</span>

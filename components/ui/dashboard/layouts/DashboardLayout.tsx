@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <Sidebar isOpen={isOpen} onClose={() => setIsOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 relative lg:ml-0 sm:ml-[79px]">
         <TopHeader setIsOpen={setIsOpen} isOpen={isOpen} />
-        <div className="flex-1 overflow-y-auto p-5 md:p-8 relative">
+        <div className="flex-1 overflow-y-auto p-5 md:p-8 relative pb-2">
           {children}
         </div>
       </main>
