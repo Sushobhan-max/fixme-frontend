@@ -46,7 +46,7 @@ export default function SignInForm({ onSubmit, setisForgotPass, loading }: SignI
       <LoginInput error={fieldError.email} value={formData.email} onChange={handleOnchange('email')} label="Email Address" type="email" placeholder="demo@fixme.app" />
 
       <LoginInput error={fieldError.password} value={formData.password} onChange={handleOnchange('password')} placeholder="Enter your password" label="Password" type="password" isPassField={true}
-        labelRight={<button type="button" onClick={() => setisForgotPass(true)} className="text-[#C0392B] hover:text-[#E74C3C] cursor-pointer transition-colors">Forgot Password?</button>}
+        labelRight={<button type="button" onClick={() => setisForgotPass(true)} className="text-[#C0392B] !py-0 !min-h-fit hover:text-[#E74C3C] cursor-pointer transition-colors">Forgot Password?</button>}
       />
 
       <button
