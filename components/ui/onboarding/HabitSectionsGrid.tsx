@@ -114,7 +114,7 @@ export default function HabitSectionsGrid() {
                           type="checkbox"
                           className="custom-checkbox mt-0.5"
                         />
-                        <span className={`text-sm transition-colors group-hover:text-white ${isSelected ? "text-white" : "text-textSecondary"}`}>
+                        <span className={`text-sm transition-colors ${isSelected ? "text-black" : "text-textSecondary"}`}>
                           {habit}
                         </span>
                       </label>
