@@ -13,7 +13,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
 
   return (
-    <div className="flex h-screen w-full antialiased text-sm bg-bg overflow-hidden">
+    <div className="flex h-screen w-full antialiased text-sm bg-bg overflow-hidden overflow-y-auto">
       <Sidebar isOpen={isOpen} onClose={() => setIsOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 relative lg:ml-0 sm:ml-[79px]">
         <TopHeader setIsOpen={setIsOpen} isOpen={isOpen} />
