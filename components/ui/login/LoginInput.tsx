@@ -19,7 +19,7 @@ export default function LoginInput({ label, labelRight, error, isPassField, ...i
       </label>
       <div className="relative">
         {isPassField &&
-          <button type="button" onClick={() => setIsVisible(!isVisible)} className="absolute right-0 size-fit flex items-center justify-center top-1/2 -translate-y-1/2 cursor-pointer">
+          <button type="button" onClick={() => setIsVisible(!isVisible)} className="absolute right-3 size-fit flex items-center justify-center top-1/2 -translate-y-1/2 cursor-pointer">
             {isVisible ?
               <EyeIcon className="size-5 text-white" />
               :
