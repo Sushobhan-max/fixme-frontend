@@ -49,7 +49,7 @@ export default function LoginComponent() {
   }
 
   return (
-    <div className="min-h-screen w-full relative">
+    <div className="h-screen w-full relative">
       <LoginBackground />
 
       <div className="size-full overflow-y-auto px-5 grid">
