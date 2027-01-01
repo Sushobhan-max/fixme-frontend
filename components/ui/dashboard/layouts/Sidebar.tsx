@@ -61,7 +61,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
 
   return (
     <aside
-      className={`${collapsed ? "sm:w-20" : "w-full sm:w-[300px]"} bg-sidebar border-r border-white/[0.08] flex flex-col transition-all duration-300 z-20 shrink-0 lg:relative fixed h-screen ${!isOpen ? '-translate-x-full sm:translate-0' : 'translate-x-0'}`}
+      className={`${collapsed ? "sm:w-20" : "w-full sm:w-[300px]"} bg-sidebar border-r border-white/[0.08] flex flex-col transition-all duration-300 z-20 shrink-0 lg:relative fixed h-full ${!isOpen ? '-translate-x-full sm:translate-0' : 'translate-x-0'}`}
     >
 
       {/* Logo */}
