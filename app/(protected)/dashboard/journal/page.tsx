@@ -252,7 +252,7 @@ export default function JournalPage() {
                   }
                 </div>
                 {isEditable ? (
-                  <button disabled={loading} type="submit" className={`${loading ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors sm:w-fit`}
+                  <button disabled={loading} type="submit" className={`${loading ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-3 font-medium text-white shadow-sm transition-colors sm:w-fit`}
                   >
                     {loading ? (
                       <span className="flex items-center justify-center space-x-1">
@@ -261,7 +261,7 @@ export default function JournalPage() {
                     ) : "update entry"}
                   </button>
                 ) : !selectedId ? (
-                  <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors sm:w-fit`}
+                  <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-3 font-medium text-white shadow-sm transition-colors sm:w-fit`}
                   >
                     {isSavingJournal ? (
                       <span className="flex items-center justify-center space-x-1">

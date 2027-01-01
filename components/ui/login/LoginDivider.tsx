@@ -6,7 +6,7 @@ export default function LoginDivider({ label = "or continue with" }: LoginDivide
   return (
     <div className="w-full flex items-center my-6 opacity-50">
       <div className="flex-1 border-t border-white/20" />
-      <span className="px-3 text-xs text-[#8888AA]">{label}</span>
+      <span className="px-3 text-sm text-[#30303d]">{label}</span>
       <div className="flex-1 border-t border-white/20" />
     </div>
   );

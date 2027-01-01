@@ -60,7 +60,7 @@ export default function TopHeader({ setIsOpen, isOpen }: { setIsOpen: (value: bo
   }, []);
 
   return (
-    <header className="z-10 flex h-16 shrink-0 items-center justify-between gap-3 glass-panel !rounded-none !border-x-0 !border-t-0 p-5 md:px-8">
+    <header className="z-10 flex h-16 shrink-0 items-center justify-between gap-3 glass-panel !rounded-none !border-x-0 !border-t-0 p-4 md:px-8">
       <button className="block shrink-0 sm:hidden" onClick={() => setIsOpen(!isOpen)}>
         <Menu size={24} />
       </button>

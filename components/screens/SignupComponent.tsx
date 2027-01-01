@@ -1,5 +1,4 @@
 'use client'
-import LoginBackground from "../ui/login/LoginBackground";
 import LoginLogo from "../ui/login/LoginLogo";
 import CreateAccountForm from "../ui/login/CreateAccountForm";
 import LoginDivider from "../ui/login/LoginDivider";
@@ -28,8 +27,12 @@ export default function SignupComponent() {
 
     return (
         <div className="h-screen w-full relative">
-            <LoginBackground />
-            <div className="size-full overflow-y-auto px-5 grid items-center justify-center">
+            <div className="size-full overflow-y-auto px-4 grid items-center justify-center" style={{
+                backgroundImage: `url('https://res.cloudinary.com/echoofsushh/image/upload/v1798818117/Futuristic_Life_Growth_Dashboard.webp')`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat"
+            }}>
                 <div className="my-10">
                     <div className="glass-panel w-full max-w-md xl:max-w-lg p-4 sm:p-7 xl:p-10  relative z-10 flex flex-col items-center rounded-xl">
                         <LoginLogo isOtpSent={isOtpSent} />

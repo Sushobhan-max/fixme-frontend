@@ -90,7 +90,7 @@ export default function OtpForm({ email, onVerify, onResend, loading, }: OtpForm
                 </div>
                 <FieldError message={error} />
                 <button disabled={loading} type="submit"
-                    className={`flex w-full cursor-pointer items-center justify-center space-x-1 rounded-lg py-2.5 font-medium text-white shadow-sm transition-colors ${loading ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'}`}
+                    className={`flex w-full cursor-pointer items-center justify-center space-x-1 rounded-lg py-3 font-medium text-white shadow-sm transition-colors ${loading ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'}`}
                 >
                     <span>Verify Otp</span> {loading && <ButtonSpinner size={22} />}
                 </button>

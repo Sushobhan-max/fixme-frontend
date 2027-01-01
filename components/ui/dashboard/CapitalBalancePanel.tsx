@@ -36,8 +36,8 @@ export default function CapitalBalancePanel() {
   }).format(new Date(weeklyStart)) : "Not rated this week"
 
   return (
-    <div className="col-span-6 xl:col-span-5 glass-panel flex flex-col h-[500px]">
-      <div className="p-5 border-b border-white/[0.08] flex justify-between items-center shrink-0">
+    <div className="col-span-6 xl:col-span-5 glass-panel flex h-[500px] !border-transparent !bg-white/65 !shadow-[0_10px_32px_rgba(38,38,42,0.09)] !backdrop-blur-xl flex-col">
+      <div className="p-5 border-b border-neutral-200/55 flex justify-between items-center shrink-0">
         <h2 className="font-semibold text-lg">Capital Balance</h2>
         <MoreHorizontal className="w-4 h-4 text-textMuted cursor-pointer hover:text-textSecondary transition-colors" />
       </div>
@@ -46,9 +46,9 @@ export default function CapitalBalancePanel() {
         <CapitalRadarChart isCapitalsFetching={isCapitalsFetching} ratings={fetchedRatingsData} />
       </div>
 
-      <div className="px-4 py-2 border-t border-[#E3E3DF] bg-[#F0F0ED] flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-neutral-200/55 !bg-white/20 px-4 py-2 !backdrop-blur-lg">
         <div>
-          <p className="contents text-xs text-[#8888AA]">
+          <p className="contents text-xs text-[#5B5B63]">
             Week starting: <strong className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-medium text-white/80">{formattedWeekStart}</strong>
           </p>
         </div>
@@ -56,7 +56,7 @@ export default function CapitalBalancePanel() {
           <span className="xl:hidden inline-block">re-rate left</span>
         </p>
       </div>
-      <div className="border-t border-[#E3E3DF] bg-[#FAFAF9] px-4 py-3">
+      <div className="border-t border-neutral-200/55 !bg-white/20 px-4 py-3 !backdrop-blur-lg">
         <button disabled={isCapitalsFetching || ratingAttemptsRemains === 0} onClick={() => setIsReRate(true)} className="w-full rounded-lg border border-[#DDB1AD] bg-[#FBEAE8] px-3 py-2 text-xs font-medium text-[#A63B32] transition-colors hover:border-[#C98C86] hover:bg-[#F6D9D6] cursor-pointer disabled:cursor-not-allowed disabled:border-[#D8D8D4] disabled:bg-[#F0F0ED] disabled:text-[#A1A1A6]">{isInitialRating ? "Rate this week" : "Re-rate now"}</button>
       </div>
       {isReRate &&

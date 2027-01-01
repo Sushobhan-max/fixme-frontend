@@ -3,7 +3,7 @@ import GoogleIcon from "./GoogleIcon";
 
 export default function LoginOAuthButtons() {
   return (
-    <div className="flex gap-4 w-full">
+    <div className="flex gap-3 md:gap-4 w-full">
       <button onClick={() => {
         window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/github`;
       }}

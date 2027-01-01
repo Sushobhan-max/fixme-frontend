@@ -24,8 +24,8 @@ const options = {
     r: {
       min: 0,
       max: 10,
-      angleLines: { color: "rgba(35, 35, 40, 0.18)" },
-      grid: { color: "rgba(35, 35, 40, 0.18)" },
+      angleLines: { color: "rgba(35, 35, 40, 0.24)" },
+      grid: { color: "rgba(35, 35, 40, 0.24)" },
       pointLabels: { color: "#26262a", font: { size: 12, weight: 600 } },
       ticks: { display: false },
     },
@@ -46,7 +46,7 @@ export default function CapitalRadarChart({ ratings, isCapitalsFetching }: Capit
     datasets: [{
       label: "Current State",
       data: ratings.map((rating) => rating.score),
-      backgroundColor: "rgba(184, 59, 50, 0.28)",
+      backgroundColor: "rgba(184, 59, 50, 0.38)",
       borderColor: "#b83b32",
       borderWidth: 3,
       pointBackgroundColor: "#FFFFFF",

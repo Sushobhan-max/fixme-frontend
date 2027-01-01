@@ -22,9 +22,9 @@ export default function ProgressStatCard() {
     totalGrowth !== null && totalGrowth < 0 ? "#C0392B" : "#27AE60";
 
   return (
-    <div className="glass-panel h-full !bg-[#FAFAF9] p-3 sm:p-5 flex flex-col justify-center relative">
+    <div className="glass-panel relative flex h-full !border-transparent !bg-white/65 !shadow-[0_8px_28px_rgba(38,38,42,0.08)] !backdrop-blur-xl flex-col justify-center p-3 sm:p-5">
       <div className="flex justify-between items-end mb-2">
-        <p className="text-xs text-[#8888AA] font-medium uppercase tracking-wider">Weekly Capital Growth</p>
+        <p className="text-xs text-[#5B5B63] font-medium uppercase tracking-wider">Weekly Capital Growth</p>
         <span style={{ color: progressColor }} className="text-sm font-bold">{totalGrowth === null ? "—" : `${totalGrowth.toFixed(0)}%`}</span>
       </div>
       <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">

@@ -91,7 +91,7 @@ export default function WeeklyGlance() {
   }, [weeks.length]);
 
   return (
-    <div className="glass-panel overflow-hidden p-4 sm:p-6">
+    <div className="glass-panel overflow-hidden !border-transparent !bg-white/65 !shadow-[0_10px_32px_rgba(38,38,42,0.09)] !backdrop-blur-xl p-4 sm:p-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h2 className="text-lg font-semibold text-[#26262a]">This Week at a Glance</h2>
@@ -130,7 +130,7 @@ export default function WeeklyGlance() {
       >
         {weeks.map((weekDays, idx) => (
           <SwiperSlide key={idx}>
-            <div className="grid h-48 grid-cols-7 gap-2 rounded-xl bg-[#fafaf8] p-2 sm:gap-3 sm:p-3">
+            <div className="grid h-48 grid-cols-7 gap-2 rounded-xl !bg-white/20 p-2 !backdrop-blur-xl sm:gap-3 sm:p-3">
               {weekDays.map((day) => (
                 <DayBar key={day.date + day.label} {...day} />
               ))}

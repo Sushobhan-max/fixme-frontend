@@ -7,11 +7,11 @@ export default function RingStatCard() {
   const totalTasks = tasks.length;
   const progress = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0
   return (
-    <div className="glass-panel h-full p-3 sm:p-5 flex items-center justify-between">
+    <div className="glass-panel flex h-full items-center justify-between !border-transparent !bg-white/65 p-3 !shadow-[0_8px_28px_rgba(38,38,42,0.08)] !backdrop-blur-xl sm:p-5">
       <div>
-        <p className="text-xs text-[#8888AA] font-medium mb-1 uppercase tracking-wider">Tasks Completed</p>
+        <p className="text-xs text-[#5B5B63] font-medium mb-1 uppercase tracking-wider">Tasks Completed</p>
         <h3 className="text-2xl font-bold">
-          {completedTasks} <span className="text-sm text-[#444466] font-medium">/ {tasks?.length ?? 0} done</span>
+          {completedTasks} <span className="text-sm text-[#77777F] font-medium">/ {tasks?.length ?? 0} done</span>
         </h3>
       </div>
       <div

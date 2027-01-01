@@ -55,19 +55,19 @@ export default function TasksPanel() {
   }, [getAllTask]);
 
   const colors = [
-    "text-amber-300 bg-amber-400/10 border-amber-300/20",
-    "text-emerald-300 bg-emerald-400/10 border-emerald-300/20",
-    "text-sky-300 bg-sky-400/10 border-sky-300/20",
-    "text-violet-300 bg-violet-400/10 border-violet-300/20",
-    "text-rose-300 bg-rose-400/10 border-rose-300/20",
+    "text-amber-300 bg-amber-400/15 border-amber-300/30",
+    "text-emerald-300 bg-emerald-400/15 border-emerald-300/30",
+    "text-sky-300 bg-sky-400/15 border-sky-300/30",
+    "text-violet-300 bg-violet-400/15 border-violet-300/30",
+    "text-rose-300 bg-rose-400/15 border-rose-300/30",
   ];
 
   const getTaskColor = (taskId: string) =>
     colors[taskId.charCodeAt(taskId.length - 1) % colors.length];
 
   return (
-    <div className="col-span-6 xl:col-span-7 glass-panel flex flex-col h-[500px]">
-      <div className="p-3 sm:p-5 border-b border-white/[0.08] shrink-0 flex items-center justify-between">
+    <div className="col-span-6 xl:col-span-7 glass-panel flex h-[500px] !border-transparent !bg-white/65 !shadow-[0_10px_32px_rgba(38,38,42,0.09)] !backdrop-blur-xl flex-col">
+      <div className="p-3 sm:p-5 border-b border-neutral-200/55 shrink-0 flex items-center justify-between">
         <h2 className="font-semibold text-lg">All Tasks</h2>
         <button
           type="button"
@@ -117,7 +117,7 @@ export default function TasksPanel() {
                     {task.capital}
                   </span>
                   {task.estimatedDurationMinutes && (
-                    <span className="text-[10px] text-[#444466] flex items-center gap-1">
+                    <span className="text-[10px] text-[#77777F] flex items-center gap-1">
                       <Clock className="w-3 h-3" /> {task.estimatedDurationMinutes}m
                     </span>
                   )}
@@ -125,7 +125,7 @@ export default function TasksPanel() {
               </div>
             ))
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-center p-5 text-sm text-white/40">
+            <div className="flex flex-col items-center justify-center h-full text-center p-5 text-sm text-[#77777F]">
               <p>No tasks found</p>
               <p className="mt-1">Add a new task to get started</p>
             </div>

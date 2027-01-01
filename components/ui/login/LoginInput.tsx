@@ -13,7 +13,7 @@ export default function LoginInput({ label, labelRight, error, isPassField, ...i
   const [isVisible, setIsVisible] = useState(false);
   return (
     <div className="flex-1 min-w-0">
-      <label htmlFor={label} className="text-xs text-[#8888AA] font-medium mb-1.5 flex justify-between items-center">
+      <label htmlFor={label} className="text-sm text-[#8888AA] font-medium mb-1.5 flex justify-between items-center">
         <span>{label}</span>
         {labelRight}
       </label>
@@ -31,7 +31,7 @@ export default function LoginInput({ label, labelRight, error, isPassField, ...i
           id={label}
           {...inputProps}
           type={isPassField ? (isVisible ? 'text' : 'password') : inputProps.type}
-          className={`w-full rounded-lg outline-none focus:border-white/20 py-2.5 px-3 text-sm disabled:bg-black/20 disabled:text-textSecondary disabled:cursor-not-allowed`}
+          className={`w-full rounded-lg outline-none focus:border-white/20 py-3 px-3 text-sm disabled:bg-black/20 disabled:text-textSecondary disabled:cursor-not-allowed`}
         />
       </div>
       {error && <FieldError message={error} />}

@@ -52,7 +52,7 @@ export default function SignInForm({ onSubmit, setisForgotPass, loading }: SignI
       <button
         type="submit"
         disabled={loading}
-        className={`${loading ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'} mt-1 w-full cursor-pointer rounded-lg py-2.5 font-medium text-white shadow-sm transition-colors`}
+        className={`${loading ? 'bg-white/20' : 'bg-primary hover:bg-primaryHover'} mt-1 w-full cursor-pointer rounded-lg py-3 font-medium text-white shadow-sm transition-colors`}
       >
         {loading ? (
           <span className="flex items-center justify-center space-x-1">

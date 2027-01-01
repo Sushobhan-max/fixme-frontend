@@ -217,11 +217,13 @@ export default function UserProfileUpdate({ updateUser, loading, user, setUserDa
                         onClick={() => {
                             void updateWeeklyReminder(!reminderData);
                         }}
-                        className={`cursor-pointer relative w-11 h-6 rounded-full transition-colors duration-300 shrink-0 disabled:opacity-50 ${reminderData ? "bg-primary" : "bg-white/10"
+                        className={`relative h-7 w-12 shrink-0 cursor-pointer rounded-full border transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${reminderData
+                            ? "border-primary bg-primary shadow-[0_0_0_3px_rgba(184,59,50,0.12),0_2px_8px_rgba(184,59,50,0.25)]"
+                            : "border-[#D2D2CE] bg-[#E7E7E3] shadow-[inset_0_1px_2px_rgba(38,38,42,0.12)] hover:border-[#B8B8B4] hover:bg-[#DEDED9]"
                             }`}
                     >
                         <span
-                            className={`absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full shadow transition-transform duration-300 ${reminderData ? "translate-x-5" : "translate-x-0"
+                            className={`absolute left-[3px] top-[3px] h-5 w-5 rounded-full bg-white shadow-[0_2px_5px_rgba(38,38,42,0.28)] transition-transform duration-300 ${reminderData ? "translate-x-5" : "translate-x-0"
                                 }`}
                         />
                     </button>
