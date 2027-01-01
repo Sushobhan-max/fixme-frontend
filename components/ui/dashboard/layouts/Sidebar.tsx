@@ -83,7 +83,7 @@ export default function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose:
       </div>
 
       {/* Nav Links */}
-      <nav className="flex-1 overflow-y-auto py-6 flex flex-col gap-2 px-3">
+      <nav className="flex-1 h-full overflow-y-auto py-6 flex flex-col gap-2 px-3">
 
         {NAV_ITEMS.map(({ path, label, Icon }) => {
           const isActive = pathname === path;
