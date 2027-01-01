@@ -103,7 +103,7 @@ export default function JournalPage() {
 
   return (
     <DashboardLayout>
-      <div className="flex h-[calc(100vh-8rem)] gap-5 xl:gap-6 max-w-7xl mx-auto w-full md:flex-row flex-col">
+      <div className="flex h-auto min-h-[calc(100vh-8rem)] gap-5 xl:gap-6 max-w-7xl mx-auto w-full flex-col md:h-[calc(100vh-8rem)] md:flex-row">
         {/* Left Sidebar */}
         <div className="h-56 md:h-auto md:w-[35%] lg:w-80 glass-panel flex flex-col shrink-0 overflow-hidden">
           <div className="p-4 border-b border-[#E3E3DF] bg-[#FAFAF9] flex items-center justify-between">
@@ -182,7 +182,7 @@ export default function JournalPage() {
         </div>
 
         {/* Right Editor */}
-        <div className="flex-1 glass-panel flex flex-col overflow-hidden relative">
+        <div className="relative min-h-[620px] flex-1 glass-panel flex flex-col overflow-hidden md:min-h-0">
           {/* Prompt */}
           <div className="bg-[#fff7f5] border-b border-[#f0c7c2] p-4 shrink-0 flex gap-3 justify-between xl:items-center xl:flex-row flex-col">
             <div className="flex items-center space-x-3">
@@ -208,8 +208,8 @@ export default function JournalPage() {
           </div>
 
 
-          <form onSubmit={handleSubmit} className="flex flex-col h-full">
-            <div className="p-4 lg:p-6 flex-1 flex flex-col overflow-y-auto">
+          <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
+            <div className="flex flex-1 flex-col overflow-y-visible p-4 md:overflow-y-auto lg:p-6">
               <h2 className="text-lg lg:text-2xl font-bold mb-3 lg:mb-4">{TodaysTime}</h2>
               <textarea
                 value={content}
@@ -220,55 +220,57 @@ export default function JournalPage() {
                   validator({ content: newContent, mood: moodState });
                 }}
                 placeholder="Start writing..."
-                className="flex-1 min-h-[200px] w-full bg-transparent border-none resize-none focus:ring-0 text-base leading-relaxed text-[#35353A] placeholder:text-textMuted"
+                className="min-h-[280px] flex-1 w-full resize-none !border-0 !bg-transparent text-base leading-relaxed text-[#35353A] placeholder:text-textMuted focus:!border-0 focus:!shadow-none focus:!outline-none sm:min-h-[320px] md:min-h-0"
               />
               {fieldError.content &&
                 <FieldError message={fieldError.content} />
               }
             </div>
 
-            <div className="p-4 border-t border-[#E3E3DF] shrink-0 sm:flex-row flex-col flex items-center justify-between bg-[#FAFAF9]">
-              <div>
-                <div className="flex items-center gap-4">
-                  <span className="text-xs text-textSecondary font-medium">Mood:</span>
-                  <div className="flex gap-2 text-xl">
-                    {MOODS.map((mood) => (
-                      <span
-                        key={mood.value}
-                        onClick={() => { validator({ content, mood: mood.value }); setMoodState(mood.value) }}
-                        className={`rounded-full px-1 hover:scale-110 transition-all cursor-pointer ${moodState === mood.value
-                          ? "grayscale-0 opacity-100 ring-2 ring-primary/35 bg-[#fff2ef]"
-                          : "grayscale opacity-55 hover:grayscale-0 hover:opacity-100"
-                          }`}
-                      >
-                        {mood.symbol}
-                      </span>
-                    ))}
+            <div className="shrink-0 border-t border-[#E3E3DF] bg-[#FAFAF9] p-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="w-full sm:w-auto">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+                    <span className="text-xs text-textSecondary font-medium">Mood:</span>
+                    <div className="flex gap-2 text-xl">
+                      {MOODS.map((mood) => (
+                        <span
+                          key={mood.value}
+                          onClick={() => { validator({ content, mood: mood.value }); setMoodState(mood.value) }}
+                          className={`cursor-pointer rounded-full px-1 transition-all hover:scale-110 ${moodState === mood.value
+                            ? "grayscale-0 opacity-100 ring-2 ring-primary/35 bg-[#fff2ef]"
+                            : "grayscale opacity-55 hover:grayscale-0 hover:opacity-100"
+                            }`}
+                        >
+                          {mood.symbol}
+                        </span>
+                      ))}
+                    </div>
                   </div>
+                  {fieldError.mood &&
+                    <FieldError message={fieldError.mood} />
+                  }
                 </div>
-                {fieldError.mood &&
-                  <FieldError message={fieldError.mood} />
-                }
+                {isEditable ? (
+                  <button disabled={loading} type="submit" className={`${loading ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors sm:w-fit`}
+                  >
+                    {loading ? (
+                      <span className="flex items-center justify-center space-x-1">
+                        <span>updating...</span> <ButtonSpinner size={22} />
+                      </span>
+                    ) : "update entry"}
+                  </button>
+                ) : !selectedId ? (
+                  <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} w-full cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors sm:w-fit`}
+                  >
+                    {isSavingJournal ? (
+                      <span className="flex items-center justify-center space-x-1">
+                        <span>Saving...</span> <ButtonSpinner size={22} />
+                      </span>
+                    ) : "Save entry"}
+                  </button>
+                ) : null}
               </div>
-              {isEditable ? (
-                <button disabled={loading} type="submit" className={`${loading ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
-                >
-                  {loading ? (
-                    <span className="flex items-center justify-center space-x-1">
-                      <span>updating...</span> <ButtonSpinner size={22} />
-                    </span>
-                  ) : "update entry"}
-                </button>
-              ) : !selectedId ? (
-                <button disabled={isSavingJournal} type="submit" className={`${isSavingJournal ? 'bg-primary/60' : 'bg-primary hover:bg-primaryHover'} mt-1 w-fit cursor-pointer rounded-lg px-6 py-2.5 font-medium text-white shadow-sm transition-colors`}
-                >
-                  {isSavingJournal ? (
-                    <span className="flex items-center justify-center space-x-1">
-                      <span>Saving...</span> <ButtonSpinner size={22} />
-                    </span>
-                  ) : "Save entry"}
-                </button>
-              ) : null}
             </div>
           </form>
         </div>
