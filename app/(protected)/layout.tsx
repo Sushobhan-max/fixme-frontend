@@ -32,7 +32,7 @@ export default function DashboardAuthLayout({ children, }: { children: React.Rea
     }, [status, router, hasCompletedOnboarding, pathname]);
 
     if (status !== "authenticated" || shouldRedirect) {
-        return <div className="w-full h-screen flex items-center justify-center">
+        return <div className="size-full flex items-center justify-center">
             <ButtonSpinner size={45} />
         </div>;
     }
