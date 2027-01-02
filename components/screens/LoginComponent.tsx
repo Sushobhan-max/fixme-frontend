@@ -48,16 +48,12 @@ export default function LoginComponent() {
   }
 
   return (
-    <div className="h-screen w-full relative">
-
-      <div className="size-full overflow-y-auto px-4 grid items-center justify-center" style={{
-        backgroundImage: `url('https://res.cloudinary.com/echoofsushh/image/upload/v1798818117/Futuristic_Life_Growth_Dashboard.webp')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat"
-      }}>
-        <div className="my-10">
-          <div className="glass-panel w-full max-w-md xl:max-w-lg p-4 sm:p-7 xl:p-10 relative z-10 flex flex-col items-center rounded-xl">
+    <div className="bg-no-repeat bg-center bg-cover min-h-screen grid place-items-center relative" style={{
+      backgroundImage: `url('https://res.cloudinary.com/echoofsushh/image/upload/v1798818117/Futuristic_Life_Growth_Dashboard.webp')`,
+    }}>
+      <div className="size-full overflow-y-auto scrollbar-hide">
+        <div className="my-2 flex flex-col lg:flex-row items-center min-h-full justify-center px-3">
+          <div className="glass-panel w-full max-w-full sm:max-w-md xl:max-w-lg p-4 sm:p-7 xl:p-10 relative z-10 flex flex-col justify-center rounded-xl">
             <LoginLogo isOtpSent={isOtpSent} />
             {!isForgotPass ? (
               <SignInForm setisForgotPass={setisForgotPass} onSubmit={handleLogin} loading={loading} />
