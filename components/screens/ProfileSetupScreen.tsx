@@ -47,7 +47,7 @@ export default function ProfileSetupScreen() {
   }, [step]);
 
   return (
-    <div ref={containerRef} className="flex h-screen w-full flex-col items-center overflow-y-auto px-4 pb-4 sm:px-8 sm:pb-8">
+    <div ref={containerRef} className="flex h-screen w-full flex-col items-center overflow-y-auto">
       <>
         <style>{`
           @keyframes stepIn {
@@ -75,8 +75,8 @@ export default function ProfileSetupScreen() {
 
       <div aria-hidden="true" className="h-[54px] w-full shrink-0 sm:h-[62px]" />
 
-      <div className="flex w-full flex-1 items-center justify-center py-4 sm:py-6">
-        <div key={step} className="step-animate flex w-full items-center justify-center">
+      <div className="size-full overflow-y-auto scrollbar-hide">
+        <div key={step} className="step-animate my-2 flex flex-col lg:flex-row items-center min-h-full justify-center px-3">
           {step === 1 && <OnboardingStep1 />}
           {step === 2 && <OnboardingStep2 />}
           {step === 3 && <OnboardingStep3 />}

@@ -92,7 +92,7 @@ export default function HabitSectionsGrid() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="grid h-[420px] min-h-56 max-h-[55vh] grid-cols-1 gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid-cols-2 lg:gap-6"
+          className="grid flex-1 grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6"
         >
           {HABIT_SECTIONS.map((section) => {
             const Icon = section.icon;
