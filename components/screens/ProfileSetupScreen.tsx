@@ -75,8 +75,8 @@ export default function ProfileSetupScreen() {
 
       <div aria-hidden="true" className="h-[54px] w-full shrink-0 sm:h-[62px]" />
 
-      <div className="size-full overflow-y-auto scrollbar-hide">
-        <div key={step} className="step-animate my-2 flex flex-col lg:flex-row items-center min-h-full justify-center px-3">
+      <div className="">
+        <div key={step} className="step-animate py-3 px-3">
           {step === 1 && <OnboardingStep1 />}
           {step === 2 && <OnboardingStep2 />}
           {step === 3 && <OnboardingStep3 />}
